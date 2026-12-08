@@ -84,13 +84,15 @@ bottle do
     ENV.prepend_path "PKG_CONFIG_PATH", "#{Formula["nss"].opt_lib}/pkgconfig"
     ENV.prepend_path "PKG_CONFIG_PATH", "#{Formula["openssl"].opt_lib}/pkgconfig"
     ENV.prepend_path "PKG_CONFIG_PATH", "/usr/local/lib/pkgconfig"
-    xy = Language::Python.major_minor_version "python3"
+    ENV["PIP_CONFIG_FILE"] = File::NULL
+    python3 = Formula["python@3.11"].opt_bin/"python3.11"
+    xy = Language::Python.major_minor_version python3
     ENV.prepend_create_path "PYTHONPATH", libexec/"vendor/lib/python#{xy}/site-packages"
     ENV.prepend_path "PATH", libexec/"vendor/bin"
     # XXX this array is now empty, so this is a no-op
     resources.each do |r|
       r.stage do
-        system Formula["python@3.11"].opt_bin/"python3", "-m", "pip", "install",
+        system python3, "-m", "pip", "install",
             "--only-binary=:all:",
             # "--no-deps",
             #"--no-build-isolation",
