@@ -149,6 +149,8 @@ bottle do
       -DLUA_INCLUDE_DIR=#{Formula["lua@5.4"].opt_include}
       -DLUA_LIBRARY=#{Formula["lua@5.4"].opt_lib}/liblua.dylib
       -DBOOST_ROOT=#{Formula["boost@1.85"].opt_prefix}
+      -Dfmt_INCLUDE_DIR=#{Formula["fmt@8"].opt_include}
+      -Dfmt_LIBRARY=#{Formula["fmt@8"].opt_lib}/libfmt.dylib
       -DOPENSSL_ROOT_DIR=#{Formula["openssl@3"].opt_prefix}
       -DPython3_EXECUTABLE=#{Formula["python@3.11"].opt_bin}/python3.11
       -DBoost_NO_BOOST_CMAKE=ON
