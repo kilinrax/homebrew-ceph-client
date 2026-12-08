@@ -79,9 +79,12 @@ bottle do
     ENV["CC"]  = Formula["llvm@17"].opt_bin/"clang"
     ENV["CXX"] = Formula["llvm@17"].opt_bin/"clang++"
     ENV.append "CXXFLAGS", " -Wno-return-type"
-    # clang drops -I dirs also given as -isystem, and -isystem /opt/homebrew/include (fmt 12) comes first
-    (buildpath/"fmt8-include").install_symlink Formula["fmt@8"].opt_include/"fmt"
-    ENV.append "CXXFLAGS", " -I#{buildpath}/fmt8-include"
+    # clang drops -I dirs also given as -isystem, and -isystem /opt/homebrew/include
+    # (fmt 12, openssl@4) comes first
+    (buildpath/"pinned-include").install_symlink Formula["fmt@8"].opt_include/"fmt"
+    (buildpath/"pinned-include").install_symlink Formula["openssl@3"].opt_include/"openssl"
+    ENV.append "CXXFLAGS", " -I#{buildpath}/pinned-include"
+    ENV.append "CFLAGS", " -I#{buildpath}/pinned-include"
     ENV.prepend_path "PATH", Formula["python@3.11"].opt_bin
     ENV.prepend_path "PATH", Formula["llvm@17"].opt_bin
     ENV.prepend_path "PKG_CONFIG_PATH", "#{Formula["nss"].opt_lib}/pkgconfig"
