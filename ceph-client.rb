@@ -85,6 +85,9 @@ bottle do
     (buildpath/"pinned-include").install_symlink Formula["openssl@3"].opt_include/"openssl"
     ENV.append "CXXFLAGS", " -I#{buildpath}/pinned-include"
     ENV.append "CFLAGS", " -I#{buildpath}/pinned-include"
+    # macFUSE 5 swaps struct stat for fuse_darwin_attr in the fuse3 API unless disabled
+    ENV.append "CXXFLAGS", " -DFUSE_DARWIN_ENABLE_EXTENSIONS=0"
+    ENV.append "CFLAGS", " -DFUSE_DARWIN_ENABLE_EXTENSIONS=0"
     ENV.prepend_path "PATH", Formula["python@3.11"].opt_bin
     ENV.prepend_path "PATH", Formula["llvm@17"].opt_bin
     ENV.prepend_path "PKG_CONFIG_PATH", "#{Formula["nss"].opt_lib}/pkgconfig"
