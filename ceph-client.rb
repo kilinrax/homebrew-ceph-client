@@ -26,7 +26,7 @@ bottle do
   depends_on "lz4" => :build
   depends_on "lua@5.4" => :build
   depends_on "nss"
-  depends_on "openssl" => :build
+  depends_on "openssl@3" => :build
   depends_on "sphinx-doc" => :build
   depends_on "thrift" => :build
   depends_on "yasm"
@@ -85,7 +85,7 @@ bottle do
     ENV.prepend_path "PATH", Formula["python@3.11"].opt_bin
     ENV.prepend_path "PATH", Formula["llvm@17"].opt_bin
     ENV.prepend_path "PKG_CONFIG_PATH", "#{Formula["nss"].opt_lib}/pkgconfig"
-    ENV.prepend_path "PKG_CONFIG_PATH", "#{Formula["openssl"].opt_lib}/pkgconfig"
+    ENV.prepend_path "PKG_CONFIG_PATH", "#{Formula["openssl@3"].opt_lib}/pkgconfig"
     ENV.prepend_path "PKG_CONFIG_PATH", "/usr/local/lib/pkgconfig"
     ENV["PIP_CONFIG_FILE"] = File::NULL
     python3 = Formula["python@3.11"].opt_bin/"python3.11"
@@ -148,7 +148,6 @@ bottle do
 
     args = %W[
       -DDIAGNOSTICS_COLOR=always
-      -DOPENSSL_ROOT_DIR=#{Formula["openssl"].opt_prefix}
       -DLUA_INCLUDE_DIR=#{Formula["lua@5.4"].opt_include}
       -DLUA_LIBRARY=#{Formula["lua@5.4"].opt_lib}/liblua.dylib
       -DBOOST_ROOT=#{Formula["boost@1.85"].opt_prefix}
