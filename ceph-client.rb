@@ -151,6 +151,10 @@ bottle do
     inreplace "src/osd/OSDMap.cc",
       "max_acting_prims_per_osd = std::max(max_acting_prims_per_osd, n_aprims);",
       "max_acting_prims_per_osd = std::max(max_acting_prims_per_osd, (uint64_t)n_aprims);"
+    # xattr position argument only exists with macFUSE's Darwin extensions
+    inreplace "src/client/fuse_ll.cc",
+      /^#if defined\(__APPLE__\)(\n\s*,uint32_t pos)/,
+      "#if defined(__APPLE__) && FUSE_DARWIN_ENABLE_EXTENSIONS\\1"
 
     args = %W[
       -DDIAGNOSTICS_COLOR=always
